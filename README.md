@@ -2,6 +2,31 @@
 
 A smart money movement analyzer that monitors large crypto transactions (whale movements) on Ethereum and Bitcoin, then classifies their likely intent using [Jev](https://openrouter.ai) AI decision engine.
 
+
+## 🐋 Whale Classification Pipeline
+
+```mermaid
+flowchart LR
+    OnChainTxs["High-Value On-Chain Transfers
+(Etherscan, Solscan, RPC Stream)"] --> Classifier["Whale Profiler & Clustering"]
+    
+    subgraph BehavioralCategories ["Entity Attribution"]
+        MM["Market Maker / Arbitrageur
+(High frequency, tight spreads)"]
+        SmartMoney["Smart Money / Insider
+(Early entries, high win-rate)"]
+        Exchange["Exchange Cold/Hot Wallet
+(Internal balancing)"]
+        WhaleDump["Whale Dumping / Exit
+(Transfer to CEX deposit)"]
+    end
+
+    Classifier --> BehavioralCategories
+    BehavioralCategories --> Signal["Whale Intent Signal -> Jev Decisions Engine"]
+```
+
+---
+
 ## What It Does
 
 - **Scans** ETH (public RPC) and BTC (Blockchain.info) for large transactions
